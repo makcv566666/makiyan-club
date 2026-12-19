@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9"><meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Макиян — видеоархив для своих.">
+  <title>Макиян / архив для своих</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+  <script src="./config.js"></script><script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3V7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol>
+  </defs></svg>
+
+  <section id="login-screen" class="login-screen">
+    <div class="login-poster">
+      <a class="brand" href="./" aria-label="Макиян — главная"><span class="brand-mark">м.</span> МАКИЯН<span class="brand-suffix">/ архив</span></a>
+      <div class="poster-copy"><span class="eyebrow"><span class="dot"></span> КОЭФФИЦИЕНТ КОНТЕКСТА: НОЛЬ</span><h1>Свои<br>поймут<span class="orange">.</span></h1><p>Три папки. Один Макиян.<br>И слишком много вопросов.</p></div>
+      <div class="cassette" aria-hidden="true"><div class="cassette-label"><span>МАКИЯН — THE BEST OF</span><b>VOL. 777</b></div><div class="tape-window"><span class="reel"></span><i></i><span class="reel"></span></div><span class="cassette-note">не стирать, это история</span><div class="tape-bottom"></div></div>
+      <div class="poster-footer"><span>НЕ ДЛЯ РЕКОМЕНДАЦИЙ</span><span>ДЛЯ СВОИХ ↗</span></div>
+    </div>
+    <div class="login-side"><div class="login-box">
+      <span class="tiny-index" id="login-index">[ ВХОД В АРХИВ ]</span>
+      <div class="lock-stamp"><svg><use href="#i-lock"/></svg></div>
+      <h2 id="login-title">Ты знаешь пароль.</h2><p id="login-description">Значит, тебе сюда. Вводи и заходи.</p>
+      <form id="login-form"><label for="password">Пароль</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Тот самый пароль"><button type="button" id="show-password" aria-label="Показать пароль">Показать</button></div><p id="login-error" class="form-error" role="alert"></p><button class="button primary login-submit" type="submit"><span>Открыть архив</span><svg><use href="#i-arrow"/></svg></button></form>
+      <button class="text-button" id="login-mode">Вход для администратора <span>↗</span></button>
+      <p id="setup-notice" class="setup-notice" hidden>Хранилище ещё подключается. Вход и загрузка станут доступны после настройки.</p>
+    </div><span class="login-bottom">МАКИЯН / ЛИЧНЫЙ ВИДЕОАРХИВ</span></div>
+  </section>
+
+  <div id="archive-screen" hidden>
+    <header class="site-header"><a class="brand" href="./"><span class="brand-mark">м.</span> МАКИЯН<span class="brand-suffix">/ архив</span></a><div class="header-actions"><span id="role-tag" class="role-tag">ДЛЯ СВОИХ</span><button class="text-button" id="logout">Выйти ↗</button></div></header>
+    <main>
+      <section class="hero"><div><span class="eyebrow"><span class="dot"></span> ЛИЧНЫЙ ВИДЕОАРХИВ</span><h1>Всё, что<br>попало <span class="serif">в кадр.</span></h1><p>Моменты, которые заслужили отдельную папку.</p></div><div class="hero-art" aria-hidden="true"><div class="archive-sticker">100%<br><span>ЛОКАЛЬНЫЕ<br>ПРИКОЛЫ</span></div><div class="mini-tape"><span>MK / 777</span><div>◉ ━ ◉</div><small>ЗАПИСАНО КАК ЕСТЬ</small></div><span class="handwritten">контекст утерян ↗</span></div></section>
+      <nav class="folders" aria-label="Разделы видео">
+        <button class="folder active" data-category="talk" aria-pressed="true"><span class="folder-top"><span>01 / ЗВУК ВКЛЮЧЁН</span><svg><use href="#i-folder"/></svg></span><strong>Пизделка<br>с макияном</strong><span class="folder-bottom"><span data-count="talk">0 видео</span><span class="round-arrow">↗</span></span></button>
+        <button class="folder" data-category="leaks" aria-pressed="false"><span class="folder-top"><span>02 / ИЗ АРХИВОВ</span><svg><use href="#i-folder"/></svg></span><strong>Макиян<br>сливы</strong><span class="folder-bottom"><span data-count="leaks">0 видео</span><span class="round-arrow">↗</span></span></button>
+        <button class="folder" data-category="random" aria-pressed="false"><span class="folder-top"><span>03 / БЕЗ КОНТЕКСТА</span><svg><use href="#i-folder"/></svg></span><strong>Рандом штука<br>с галереи</strong><span class="folder-bottom"><span data-count="random">0 видео</span><span class="round-arrow">↗</span></span></button>
+      </nav>
+      <section class="collection" aria-labelledby="collection-title"><div class="collection-heading"><div><span class="tiny-index">СОДЕРЖИМОЕ ПАПКИ</span><h2 id="collection-title">Пизделка с макияном <span id="collection-count">00</span></h2></div><div class="collection-actions"><button class="button light" id="shuffle">↝ Случайное</button><button class="button primary" id="add-video" hidden><svg><use href="#i-plus"/></svg>Добавить видео</button></div></div>
+        <div class="collection-tools"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Найти видео" placeholder="Найти тот самый видос…"></label><select id="sort" aria-label="Порядок видео"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option></select></div>
+        <p id="collection-error" class="form-error" role="alert"></p><div id="video-grid" class="video-grid"></div>
+        <div id="empty-state" class="empty-state"><div class="empty-film" aria-hidden="true"><span>▶</span></div><h3>Эта кассета пока пустая</h3><p id="empty-description">Скоро здесь будут те самые видосы.</p><button class="text-button" id="empty-upload" hidden>Загрузить первый ролик ↗</button></div>
+      </section>
+    </main><footer class="site-footer"><span><b>м.</b> МАКИЯН / АРХИВ ДЛЯ СВОИХ</span><span>СНЯТО НА ТЕЛЕФОН. СОХРАНЕНО ДЛЯ ИСТОРИИ.</span><button class="text-button" id="admin-link">Админка ↗</button></footer>
+  </div>
+
+  <dialog id="upload-dialog"><form id="upload-form" class="modal-body"><div class="modal-heading"><span class="tiny-index">НОВОЕ ПОПОЛНЕНИЕ</span><button class="close-button" type="button" data-close="upload-dialog" aria-label="Закрыть загрузку">×</button></div><h2>В архив его.</h2><p class="muted">Выбери видео с телефона и укажи, куда его положить.</p><label class="file-drop" for="video-file"><svg><use href="#i-plus"/></svg><strong id="file-label">Выбрать видео</strong><span>MP4, MOV или WebM · до 50 МБ</span><input id="video-file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" required></label><label for="video-title">Название</label><input id="video-title" maxlength="100" required placeholder="Как назовём этот шедевр?"><label for="video-category">Папка</label><select id="video-category"><option value="talk">Пизделка с макияном</option><option value="leaks">Макиян сливы</option><option value="random">Рандом штука с галереи</option></select><p class="upload-note">Добавляй ролики, которыми можно делиться с друзьями. Для лучшей совместимости — MP4 (H.264).</p><progress id="upload-progress" max="100" value="0" hidden></progress><p id="upload-status" role="status" aria-live="polite"></p><button type="submit" class="button primary" id="upload-submit">Загрузить в архив <svg><use href="#i-arrow"/></svg></button></form></dialog>
+  <dialog id="player-dialog" class="player-dialog"><div class="player-heading"><h2 id="player-title"></h2><button class="close-button" type="button" data-close="player-dialog" aria-label="Закрыть видео">×</button></div><video id="player" controls playsinline preload="metadata"></video><p id="player-error" role="alert" class="form-error"></p></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Для входа и просмотра видео включи JavaScript в браузере.</noscript>
+</body></html>
