@@ -9,11 +9,11 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
-    "tus-js-client": "^4.3.1"
+    "@supabase/supabase-js": "2.120.1",
+    "tus-js-client": "4.3.1"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "0.28.2"
   },
   "private": true,
   "type": "module"
